@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Upload • Quantum Fraud OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#050505; --text:#f8fafc; --muted:#8fa0bf; --blue:#3b82f6; --cyan:#06b6d4; }
+    *{box-sizing:border-box} body{margin:0;font-family:'Inter',sans-serif;background:linear-gradient(135deg,#04050c,#060915 50%,#02040b 100%);color:var(--text)} a{text-decoration:none;color:inherit}
+    .page{max-width:1080px;margin:0 auto;padding:24px 24px 60px}
+    .top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 24px}.brand{font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:.8rem}.brand span{color:var(--cyan)}.nav a{margin-left:20px;color:var(--muted);font-weight:600}.nav a.active,.nav a:hover{color:var(--text)}
+    .panel{background:linear-gradient(145deg,rgba(9,18,39,.92),rgba(6,13,29,.86));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:24px;box-shadow:0 20px 70px rgba(0,0,0,.25)}
+    .drop{border:1px dashed rgba(255,255,255,.16);border-radius:18px;padding:30px;text-align:center;background:rgba(255,255,255,.03)}
+    input[type="file"]{margin-top:12px}
+    .btn{margin-top:16px;padding:12px 16px;border:none;border-radius:999px;background:linear-gradient(135deg,var(--blue),var(--cyan));color:white;font-weight:700;cursor:pointer}
+    .hint{color:var(--muted);font-size:.95rem;line-height:1.7;margin-top:14px}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <a href="/" class="brand">Quantum <span>Fraud OS</span></a>
+      <div class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/predict">Predict</a>
+        <a href="/upload" class="active">Upload</a>
+        <a href="/about">About</a>
+      </div>
+    </div>
+    <div class="panel">
+      <h2 style="margin:0 0 6px">Batch scoring workflow</h2>
+      <p style="margin:0 0 18px;color:var(--muted)">Upload a CSV of transactions to apply the same model pipeline to a full dataset.</p>
+      <form action="/api/upload" method="post" enctype="multipart/form-data">
+        <div class="drop">
+          <i class="fa-solid fa-cloud-arrow-up" style="font-size:1.4rem;color:var(--cyan)"></i>
+          <div style="margin-top:10px;font-weight:600">Choose a CSV file</div>
+          <input type="file" name="file" accept=".csv" required />
+        </div>
+        <button class="btn" type="submit">Upload and Score</button>
+      </form>
+      <div class="hint">The upload route reuses the trained model and feature engineering logic while generating a scored output table for downstream use.</div>
+    </div>
+  </div>
+</body>
+</html>

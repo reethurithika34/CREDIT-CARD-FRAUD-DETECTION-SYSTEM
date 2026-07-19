@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Analytics • Quantum Fraud OS</title>
+  <script src="https://cdn.plot.ly/plotly-2.30.0.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#050505; --panel:rgba(8,18,41,.8); --text:#f8fafc; --muted:#90a2c2; --blue:#3b82f6; --purple:#7c3aed; --cyan:#06b6d4; }
+    *{box-sizing:border-box} body{margin:0;font-family:'Inter',sans-serif;background:linear-gradient(135deg,#04050b,#060716 50%,#02040a 100%);color:var(--text)} a{text-decoration:none;color:inherit}
+    .page{max-width:1400px;margin:0 auto;padding:24px 24px 60px}
+    .top{display:flex;justify-content:space-between;align-items:center;padding:12px 0 24px}.brand{font-weight:800;letter-spacing:.24em;text-transform:uppercase;font-size:.8rem}.brand span{color:var(--cyan)}.nav a{margin-left:20px;color:var(--muted);font-weight:600}.nav a.active,.nav a:hover{color:var(--text)}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.panel{background:linear-gradient(145deg,rgba(9,18,39,.92),rgba(6,13,29,.86));border:1px solid rgba(255,255,255,.1);border-radius:24px;padding:18px;box-shadow:0 20px 70px rgba(0,0,0,.25)}.plot{height:360px}
+    .hero{margin-bottom:18px}
+    .hero h2{margin:0 0 6px;font-size:1.5rem}.hero p{margin:0;color:var(--muted)}
+    @media (max-width:980px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <a href="/" class="brand">Quantum <span>Fraud OS</span></a>
+      <div class="nav">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/analytics" class="active">Analytics</a>
+        <a href="/predict">Predict</a>
+        <a href="/upload">Upload</a>
+        <a href="/about">About</a>
+      </div>
+    </div>
+    <div class="hero"><h2>Model intelligence and risk observability</h2><p>Interactive analytics surfaces designed to feel cinematic, precise, and investor-grade.</p></div>
+    <div class="grid">
+      <div class="panel"><div class="plot" id="roc"></div></div>
+      <div class="panel"><div class="plot" id="pr"></div></div>
+      <div class="panel"><div class="plot" id="learning"></div></div>
+      <div class="panel"><div class="plot" id="importance"></div></div>
+    </div>
+  </div>
+  <script>
+    const imageBase = '/static/images';
+    const plots = [
+      { id: 'roc', src: '{{ images.roc }}' },
+      { id: 'pr', src: '{{ images.pr }}' },
+      { id: 'learning', src: '{{ images.learning }}' },
+      { id: 'importance', src: '{{ images.importance }}' }
+    ];
+    plots.forEach(item => {
+      const div = document.getElementById(item.id);
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.style.width = '100%';
+      img.style.height = '100%';
+      img.style.objectFit = 'contain';
+      div.appendChild(img);
+    });
+  </script>
+</body>
+</html>

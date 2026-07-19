@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quantum Fraud OS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --bg: #050505;
+      --panel: rgba(8, 18, 41, 0.78);
+      --panel-strong: rgba(13, 24, 49, 0.95);
+      --line: rgba(255,255,255,0.12);
+      --text: #f8fafc;
+      --muted: #8ea0bf;
+      --blue: #3b82f6;
+      --purple: #7c3aed;
+      --cyan: #06b6d4;
+      --glow: rgba(59,130,246,0.35);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; font-family: 'Inter', sans-serif; background:
+        radial-gradient(circle at 20% 20%, rgba(6,182,212,0.13), transparent 24%),
+        radial-gradient(circle at 80% 0%, rgba(124,58,237,0.16), transparent 24%),
+        linear-gradient(135deg, #03060d 0%, #060816 40%, #030508 100%);
+      color: var(--text); overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none;
+      background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 26px 26px; opacity: .08;
+      mix-blend-mode: screen;
+    }
+    .cursor { position: fixed; width: 18px; height: 18px; border: 1px solid rgba(255,255,255,0.35); border-radius: 50%; pointer-events: none; z-index: 99999; transform: translate(-50%, -50%); transition: .18s ease; backdrop-filter: blur(4px); }
+    .cursor::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: rgba(255,255,255,0.25); }
+    a { color: inherit; text-decoration: none; }
+    .nav {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: blur(24px); background: rgba(5,5,5,0.7); border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-shell { max-width: 1320px; margin: 0 auto; padding: 18px 24px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-weight: 800; letter-spacing: .24em; text-transform: uppercase; font-size: .8rem; }
+    .logo span { color: var(--cyan); }
+    .nav-links { display: flex; gap: 22px; align-items: center; }
+    .nav-links a { color: var(--muted); font-weight: 500; transition: .25s; }
+    .nav-links a:hover { color: var(--text); }
+    .btn, .btn-outline { border: 0; border-radius: 999px; padding: 12px 18px; font-weight: 600; cursor: pointer; transition: .25s; }
+    .btn { background: linear-gradient(135deg, var(--blue), var(--purple)); color: white; box-shadow: 0 12px 40px rgba(59,130,246,0.2); }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 46px rgba(59,130,246,0.3); }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid rgba(255,255,255,.14); }
+    .hero { max-width: 1320px; margin: 0 auto; padding: 70px 24px 60px; display: grid; grid-template-columns: 1.05fr .95fr; gap: 42px; align-items: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; padding: 8px 12px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px; color: #a5b5d8; font-size: .88rem; background: rgba(255,255,255,.04); }
+    h1 { font-size: clamp(2.3rem, 5vw, 4.6rem); line-height: .95; margin: 18px 0 16px; font-weight: 800; letter-spacing: -0.03em; }
+    .gradient-text { background: linear-gradient(135deg, white, var(--cyan), var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.04rem; line-height: 1.8; margin: 0 0 22px; max-width: 680px; }
+    .hero-actions { display: flex; gap: 14px; margin-bottom: 26px; flex-wrap: wrap; }
+    .stats-row { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 18px; }
+    .stat-pill { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(16px); border-radius: 16px; padding: 12px 14px; min-width: 120px; }
+    .stat-pill strong { display: block; font-size: 1.1rem; }
+    .stat-pill span { color: var(--muted); font-size: .82rem; }
+    .panel { background: linear-gradient(145deg, rgba(9,18,39,0.92), rgba(6,13,29,0.86)); border: 1px solid rgba(255,255,255,.11); border-radius: 28px; box-shadow: 0 24px 80px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.08); overflow: hidden; position: relative; }
+    .hero-visual { padding: 24px; min-height: 480px; }
+    .orb { position: absolute; filter: blur(34px); opacity: .46; border-radius: 50%; animation: float 8s ease-in-out infinite; }
+    .orb.one { width: 220px; height: 220px; background: rgba(59,130,246,0.48); top: -40px; left: -20px; }
+    .orb.two { width: 200px; height: 200px; background: rgba(124,58,237,0.46); right: -10px; bottom: 20px; animation-delay: 2s; }
+    .orb.three { width: 180px; height: 180px; background: rgba(6,182,212,0.38); left: 40%; top: 38%; animation-delay: 1.5s; }
+    .card-stack { position: relative; height: 320px; margin-top: 42px; }
+    .card { position: absolute; width: 220px; height: 130px; border-radius: 24px; border: 1px solid rgba(255,255,255,.14); background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.03)); backdrop-filter: blur(16px); padding: 18px; box-shadow: 0 16px 60px rgba(0,0,0,.25); }
+    .card.one { left: 20px; top: 30px; transform: rotate(-10deg); }
+    .card.two { left: 120px; top: 100px; transform: rotate(8deg); }
+    .card.three { right: 24px; top: 70px; transform: rotate(-5deg); }
+    .card .chip { width: 46px; height: 32px; border-radius: 10px; background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.16)); margin-bottom: 14px; }
+    .card h4 { margin: 0 0 4px; font-size: 1rem; }
+    .card p { margin: 0; color: var(--muted); font-size: .84rem; }
+    .mini-grid { display: grid; gap: 14px; margin-top: 24px; }
+    .mini-stat { padding: 16px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+    .section { max-width: 1320px; margin: 0 auto; padding: 80px 24px; }
+    .section-header { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: 26px; }
+    .section-header h3 { font-size: 1.4rem; margin: 0; }
+    .section-header p { margin: 0; color: var(--muted); }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .feature-card { padding: 28px; border-radius: 24px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); backdrop-filter: blur(22px); min-height: 220px; position: relative; overflow: hidden; transition: .35s; }
+    .feature-card:hover { transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,.28); border-color: rgba(59,130,246,.35); }
+    .feature-card i { color: var(--cyan); font-size: 1.2rem; margin-bottom: 14px; }
+    .feature-card h4 { margin: 0 0 10px; font-size: 1.12rem; }
+    .feature-card p { color: var(--muted); line-height: 1.72; margin: 0; }
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 8px; }
+    .pipe-card { padding: 20px; border-radius: 20px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); }
+    .pipe-card strong { display: block; margin-bottom: 8px; font-size: 1rem; }
+    .pipe-card span { color: var(--muted); font-size: .92rem; }
+    footer { padding: 40px 24px 70px; color: var(--muted); text-align: center; }
+    @keyframes float { 0%,100% { transform: translateY(0px);} 50% { transform: translateY(-12px);} }
+    @media (max-width: 980px) {
+      .hero, .feature-grid, .pipeline { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .hero { padding-top: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cursor" id="cursor"></div>
+  <nav class="nav">
+    <div class="nav-shell">
+      <a href="/" class="logo">Quantum <span>Fraud OS</span></a>
+      <div class="nav-links">
+        <a href="/dashboard">Dashboard</a>
+        <a href="/analytics">Analytics</a>
+        <a href="/predict">Predict</a>
+        <a href="/upload">Upload</a>
+        <a href="/about">About</a>
+        <a href="/result" class="btn">Launch Demo</a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow"><i class="fa-solid fa-shield-halved"></i> Fintech-grade fraud intelligence platform</div>
+      <h1>Detect fraud before it <span class="gradient-text">moves at machine speed.</span></h1>
+      <p>Quantum Fraud OS unifies your ML backbone, model analytics, real-time prediction, and executive monitoring into one premium experience designed for modern financial teams.</p>
+      <div class="hero-actions">
+        <a href="/dashboard" class="btn">View Live Dashboard</a>
+        <a href="/predict" class="btn-outline">Run Prediction</a>
+      </div>
+      <div class="stats-row">
+        <div class="stat-pill"><strong>99.8%</strong><span>Precision Focus</span></div>
+        <div class="stat-pill"><strong>24/7</strong><span>Signal Coverage</span></div>
+        <div class="stat-pill"><strong>0ms</strong><span>Delays</span></div>
+      </div>
+    </div>
+    <div class="panel hero-visual">
+      <div class="orb one"></div>
+      <div class="orb two"></div>
+      <div class="orb three"></div>
+      <div class="card-stack">
+        <div class="card one">
+          <div class="chip"></div>
+          <h4>Secure Vault</h4>
+          <p>Realtime risk scoring</p>
+        </div>
+        <div class="card two">
+          <div class="chip"></div>
+          <h4>Fraud Signal</h4>
+          <p>Behavioral anomaly engine</p>
+        </div>
+        <div class="card three">
+          <div class="chip"></div>
+          <h4>AI Counsel</h4>
+          <p>Autonomous recommendations</p>
+        </div>
+      </div>
+      <div class="mini-grid">
+        <div class="mini-stat"><strong>Model Confidence</strong><br><span>Near-perfect on benchmark test data</span></div>
+        <div class="mini-stat"><strong>Processing Flow</strong><br><span>Preprocess → Engineer → Evaluate → Predict</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h3>Precision-built for modern fraud operations</h3>
+        <p>Every surface is tuned to feel calm, sleek, and unmistakably premium.</p>
+      </div>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <i class="fa-solid fa-atom"></i>
+        <h4>Hybrid ML Intelligence</h4>
+        <p>Leverage the existing trained fraud detection model with live analytics and elegant decision surfaces.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-layer-group"></i>
+        <h4>Executive Insights</h4>
+        <p>Visualize fraud distribution, model performance, and probability dynamics with cinematic dashboards.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fa-solid fa-bolt"></i>
+        <h4>Fast Action Loop</h4>
+        <p>Predict instantly, upload datasets, and surface recommendations with production-grade polish.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <div>
+        <h3>Machine learning pipeline</h3>
+        <p>A clean path from raw transaction signals to high-confidence intervention.</p>
+      </div>
+    </div>
+    <div class="pipeline">
+      <div class="pipe-card"><strong>01. Ingest</strong><span>Transaction and feature data enters the system.</span></div>
+      <div class="pipe-card"><strong>02. Transform</strong><span>Scalers and engineered signal features amplify fraud patterns.</span></div>
+      <div class="pipe-card"><strong>03. Evaluate</strong><span>Model metrics and curves confirm confidence and robustness.</span></div>
+      <div class="pipe-card"><strong>04. Act</strong><span>Prediction and upload workflows trigger action instantly.</span></div>
+    </div>
+  </section>
+
+  <footer>Quantum Fraud OS • Premium AI Fintech Experience</footer>
+
+  <script>
+    const cursor = document.getElementById('cursor');
+    window.addEventListener('mousemove', (e) => { cursor.style.left = e.clientX + 'px'; cursor.style.top = e.clientY + 'px'; });
+    document.querySelectorAll('.btn, .btn-outline, .feature-card, .pipe-card').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.style.transform = 'translate(-50%, -50%) scale(1.25)');
+      el.addEventListener('mouseleave', () => cursor.style.transform = 'translate(-50%, -50%) scale(1)');
+    });
+  </script>
+</body>
+</html>
